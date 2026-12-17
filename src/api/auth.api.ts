@@ -1,8 +1,11 @@
 import apiClient from "@/lib/apiClient";
 import {
+  ApiResponse,
   LoginPayload,
   RegistrationPayload,
+  ResendOtpResponse,
   VerifyAccountPayload,
+  VerifyAccountResponse,
 } from "@/types";
 
 export function userLogin(payload: LoginPayload) {
@@ -10,7 +13,20 @@ export function userLogin(payload: LoginPayload) {
 }
 
 export function verifyAccount(payload: VerifyAccountPayload) {
-  return apiClient("/auth/verify-email", { method: "POST", body: payload });
+  return apiClient<ApiResponse<VerifyAccountResponse>>("/auth/verify-email", {
+    method: "POST",
+    body: payload,
+  });
+}
+
+export function resendVerificationOtp(payload: { email: string }) {
+  return apiClient<ApiResponse<ResendOtpResponse>>(
+    "/auth/resend-verification-otp",
+    {
+      method: "POST",
+      body: payload,
+    },
+  );
 }
 
 export function userRegistration(payload: RegistrationPayload) {
