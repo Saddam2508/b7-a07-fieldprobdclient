@@ -8,6 +8,7 @@ import {
   userRegistration,
   verifyAccount,
 } from "@/api";
+import type { CurrentUserResponse } from "@/types";
 
 export function useLogin() {
   const queryClient = useQueryClient();
@@ -36,8 +37,17 @@ export function useRegistration() {
 }
 
 export function useLogout() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: userLogout,
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: ["user"] }),
+        queryClient.cancelQueries({ queryKey: ["dashboard-stats"] }),
+        queryClient.cancelQueries({ queryKey: ["dashboard-bookings"] }),
+      ]);
+      queryClient.setQueryData<CurrentUserResponse | null>(["user"], null);
+    },
   });
 }
 
@@ -50,9 +60,10 @@ export function useGoogleOAuth() {
 }
 
 export function useGetMe() {
-  return useQuery({
+  return useQuery<CurrentUserResponse | null>({
     queryKey: ["user"],
-    queryFn: getMe,
+    queryFn: ({ signal }) => getMe(signal),
     retry: false,
+    staleTime: (query) => query.state.data === null ? Infinity : 60 * 1000,
   });
 }

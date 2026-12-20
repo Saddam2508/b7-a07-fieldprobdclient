@@ -10,6 +10,17 @@ export interface CredentialDocument {
   createdAt: string;
 }
 
+export interface TechnicianApplicationUser {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface TechnicianApplicationReviewer {
+  id: string;
+  name: string;
+}
+
 export interface TechnicianApplication {
   id: string;
   credentialType: string;
@@ -20,13 +31,27 @@ export interface TechnicianApplication {
   rejectionReason: string | null;
   submittedAt: string;
   reviewedAt: string | null;
-  reviewer?: { name: string } | null;
-  user?: { id: string; name: string; email: string };
+  reviewer?: TechnicianApplicationReviewer | null;
+  user?: TechnicianApplicationUser;
   documents: CredentialDocument[];
+}
+
+export interface AdminTechnicianApplication extends TechnicianApplication {
+  reviewer: TechnicianApplicationReviewer | null;
+  user: TechnicianApplicationUser;
+}
+
+export interface TechnicianApplicationListResponse {
+  applications: AdminTechnicianApplication[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface ApiEnvelope<T> {
   success: boolean;
+  statusCode: number;
   message: string;
   data: T;
 }
@@ -65,38 +90,30 @@ export function submitTechnicianApplication(payload: {
 }
 
 export function getTechnicianApplications(page: number, status = "PENDING") {
-  return apiClient<ApiEnvelope<{
-    applications: TechnicianApplication[];
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  }>>(`/api/v1/admin/technician-applications?page=${page}&limit=20&status=${status}`);
+  return apiClient<ApiEnvelope<TechnicianApplicationListResponse>>(
+    `/api/v1/admin/technician-applications?page=${page}&limit=20&status=${status}`,
+  );
 }
 
 export function reviewTechnicianApplication(
   id: string,
   decision: { status: "APPROVED" } | { status: "REJECTED"; rejectionReason: string },
 ) {
-  return apiClient<ApiEnvelope<{ application: TechnicianApplication }>>(
+  return apiClient<ApiEnvelope<{ application: AdminTechnicianApplication }>>(
     `/api/v1/admin/technician-applications/${id}/decision`,
     { method: "PATCH", body: decision },
   );
 }
 
 export function getTechnicianApplication(id: string) {
-  return apiClient<ApiEnvelope<{ application: TechnicianApplication }>>(
+  return apiClient<ApiEnvelope<{ application: AdminTechnicianApplication }>>(
     `/api/v1/admin/technician-applications/${id}`,
   );
 }
 
-export async function downloadCredentialDocument(applicationId: string, documentId: string) {
-  const response = await fetch(
+export function downloadCredentialDocument(applicationId: string, documentId: string) {
+  return apiClient<Blob, "blob">(
     `/api/v1/admin/technician-applications/${encodeURIComponent(applicationId)}/documents/${encodeURIComponent(documentId)}`,
-    { credentials: "include" },
+    { responseType: "blob" },
   );
-  if (!response.ok) {
-    throw new Error(`Document download failed (${response.status}).`);
-  }
-  return response.blob();
 }

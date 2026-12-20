@@ -7,13 +7,13 @@ import type { UserRole } from "@/types";
 export function useDashboardStats(role: UserRole) {
   return useQuery({
     queryKey: ["dashboard-stats", role],
-    queryFn: () => getDashboardStats(role),
+    queryFn: ({ signal }) => getDashboardStats(role, signal),
   });
 }
 
 export function useDashboardBookings(role: UserRole) {
   return useQuery({
     queryKey: ["dashboard-bookings", role],
-    queryFn: () => getDashboardBookings(role),
+    queryFn: ({ signal }) => getDashboardBookings(role, signal),
   });
 }

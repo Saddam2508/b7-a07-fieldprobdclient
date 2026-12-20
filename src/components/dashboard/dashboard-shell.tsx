@@ -1,6 +1,5 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -31,14 +30,12 @@ export default function DashboardShell({
 }) {
   const { data } = useGetMe();
   const { mutate: logout, isPending } = useLogout();
-  const queryClient = useQueryClient();
   const router = useRouter();
   const user = data?.data.profile;
 
   const handleLogout = () => {
     logout(undefined, {
       onSuccess: () => {
-        queryClient.removeQueries({ queryKey: ["user"] });
         router.replace("/login");
       },
       onError: (error) => {

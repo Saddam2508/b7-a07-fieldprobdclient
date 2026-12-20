@@ -41,8 +41,8 @@ export function userLogout() {
   return apiClient("/api/auth/logout", { method: "POST" });
 }
 
-export function getMe() {
-  return apiClient<CurrentUserResponse>("/api/auth/me");
+export function getMe(signal?: AbortSignal) {
+  return apiClient<CurrentUserResponse>("/api/auth/me", { signal });
 }
 
 export function googleOAuth(payload: { idToken: string }) {

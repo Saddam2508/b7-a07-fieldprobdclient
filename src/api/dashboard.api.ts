@@ -51,7 +51,7 @@ interface BookingListResponse {
   };
 }
 
-export function getDashboardStats(role: UserRole) {
+export function getDashboardStats(role: UserRole, signal?: AbortSignal) {
   const endpoint =
     role === "ADMIN" || role === "SUPER_ADMIN"
       ? "/api/v1/admin/dashboard/stats"
@@ -59,10 +59,10 @@ export function getDashboardStats(role: UserRole) {
         ? "/api/v1/technicians/dashboard/stats"
         : "/api/v1/customer-panel/dashboard/stats";
 
-  return apiClient<ApiResponse<{ stats: DashboardStats }>>(endpoint);
+  return apiClient<ApiResponse<{ stats: DashboardStats }>>(endpoint, { signal });
 }
 
-export function getDashboardBookings(role: UserRole) {
+export function getDashboardBookings(role: UserRole, signal?: AbortSignal) {
   const endpoint =
     role === "ADMIN" || role === "SUPER_ADMIN"
       ? "/api/v1/admin/bookings?page=1&limit=5"
@@ -70,5 +70,5 @@ export function getDashboardBookings(role: UserRole) {
         ? "/api/v1/technician-panel/bookings?page=1&limit=5"
         : "/api/v1/bookings?page=1&limit=5";
 
-  return apiClient<ApiResponse<BookingListResponse>>(endpoint);
+  return apiClient<ApiResponse<BookingListResponse>>(endpoint, { signal });
 }
