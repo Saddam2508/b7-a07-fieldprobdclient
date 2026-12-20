@@ -1,12 +1,12 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import Logo from "@/assets/svg/Logo";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { useGetMe, useLogout } from "@/hooks";
-import { UserRole } from "@/types";
-import { useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
+import type { UserRole } from "@/types";
 
 export default function Header() {
   const routes = [
@@ -15,17 +15,18 @@ export default function Header() {
   ];
 
   const dashboardRoute: Record<UserRole, string> = {
-    SUPER_ADMIN: "/admin",
-    ADMIN: "/admin",
-    TECHNICIAN: "/technician",
-    CUSTOMER: "/customer",
+    SUPER_ADMIN: "/dashboard",
+    ADMIN: "/dashboard",
+    TECHNICIAN: "/dashboard",
+    CUSTOMER: "/dashboard",
   };
 
   const { data, isLoading } = useGetMe();
   const { mutate: logout } = useLogout();
   const queryClient = useQueryClient();
 
-  const role: UserRole = !!data?.data && data?.data.role;
+  const user = data?.data.profile;
+  const role = user?.role;
 
   const handleLogout = () => {
     logout(undefined, {
@@ -48,14 +49,14 @@ export default function Header() {
   };
 
   return (
-    <header className="w-full h-16 border border-b">
-      <div className="flex justify-between items-center h-full max-w-7xl mx-auto">
+    <header className="h-16 w-full border-b px-4">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Logo />
           <span>FieldProBD</span>
         </div>
 
-        <nav className="flex gap-5">
+        <nav className="hidden gap-5 sm:flex">
           {routes.map((route) => (
             <Link key={route.url} href={route.url}>
               {route.name}
@@ -65,7 +66,7 @@ export default function Header() {
           {role && <Link href={dashboardRoute[role]}>Dashboard</Link>}
         </nav>
         <div>
-          {!isLoading && !data && (
+          {!isLoading && !user && (
             <Button
               variant="outline"
               render={<Link href="/login">Login</Link>}
@@ -74,7 +75,7 @@ export default function Header() {
               Login
             </Button>
           )}
-          {!isLoading && data && (
+          {!isLoading && user && (
             <Button onClick={handleLogout} variant="destructive">
               Logout
             </Button>

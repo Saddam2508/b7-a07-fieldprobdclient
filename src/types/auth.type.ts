@@ -1,10 +1,10 @@
+import type { CurrentUser } from "./user.type";
+
 export interface RegistrationPayload {
   name: string;
   email: string;
   password: string;
-  patient: {
-    contactNumber?: string;
-  };
+  role?: "CUSTOMER" | "TECHNICIAN";
 }
 
 export interface LoginPayload {
@@ -23,6 +23,8 @@ export interface ApiResponse<T> {
   message: string;
   data: T;
 }
+
+export type CurrentUserResponse = ApiResponse<{ profile: CurrentUser }>;
 
 export interface VerifyAccountResponse {
   message: string;

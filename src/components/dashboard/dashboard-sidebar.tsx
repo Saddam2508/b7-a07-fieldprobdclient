@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Logo from "@/assets/svg/Logo";
 import {
   Sidebar,
   SidebarContent,
@@ -12,12 +15,9 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import Logo from "@/assets/svg/Logo";
-import { UserRole } from "@/types";
-import { adminRoutes, technicianRoutes, customerRoutes } from "@/routes";
-import { SidebarItems } from "@/types/sidebar.type";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { adminRoutes, customerRoutes, technicianRoutes } from "@/routes";
+import type { UserRole } from "@/types";
+import type { SidebarItems } from "@/types/sidebar.type";
 
 const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = {
   SUPER_ADMIN: adminRoutes,
@@ -28,31 +28,30 @@ const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = {
 
 export function DashboardSidebar({ role }: { role: UserRole }) {
   const pathname = usePathname();
-  const routes: SidebarItems = sidebarRoutes[role] || [];
-
-  console.log(pathname);
+  const routes = sidebarRoutes[role] ?? [];
 
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <Link href="/">
-          <div className="flex items-center gap-2">
-            <Logo />
-            <span>PH Healthcare</span>
-          </div>
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="border-b px-4 py-4">
+        <Link href="/" className="flex items-center gap-2 overflow-hidden">
+          <Logo />
+          <span className="truncate font-semibold">FieldProBD</span>
         </Link>
       </SidebarHeader>
-      <SidebarContent>
-        {routes.map((item) => (
-          <SidebarGroup key={item.title}>
-            <SidebarGroupLabel>{item.title}</SidebarGroupLabel>
+      <SidebarContent className="py-3">
+        {routes.map((group) => (
+          <SidebarGroup key={group.title}>
+            <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {item.items.map((item) => (
-                  <SidebarMenuItem key={item.title}>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton
                       render={<Link href={item.url} />}
-                      isActive={pathname === item.url}
+                      isActive={
+                        pathname === item.url ||
+                        pathname.startsWith(`${item.url}/`)
+                      }
                     >
                       {item.title}
                     </SidebarMenuButton>

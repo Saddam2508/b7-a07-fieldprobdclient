@@ -1,7 +1,13 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { Input } from "../ui/input";
+import { Eye, EyeClosed } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useLogin } from "@/hooks";
+import { loginSchema } from "@/validation";
+import GoogleLoginComponent from "../modules/google-login/GoogleLogin";
 import { Button } from "../ui/button";
 import {
   Field,
@@ -10,16 +16,9 @@ import {
   FieldLabel,
   FieldSeparator,
 } from "../ui/field";
-import { loginSchema } from "@/validation";
-import { useState } from "react";
-import { Eye, EyeClosed } from "lucide-react";
-import { useGoogleOAuth, useLogin } from "@/hooks";
-import { useRouter } from "next/navigation";
-import { toast } from "../ui/toast";
+import { Input } from "../ui/input";
 import { Spinner } from "../ui/spinner";
-import { GoogleLogin } from "@react-oauth/google";
-import Link from "next/link";
-import GoogleLoginComponent from "../modules/google-login/GoogleLogin";
+import { toast } from "../ui/toast";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -42,13 +41,13 @@ export default function LoginForm() {
       };
 
       login(loginData, {
-        onSuccess: (res) => {
+        onSuccess: () => {
           toast.add({
             title: "Login Success",
             description: "Welcome back",
             type: "success",
           });
-          router.push("/");
+          router.push("/dashboard");
         },
         onError: (err) => {
           toast.add({

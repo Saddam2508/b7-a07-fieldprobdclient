@@ -1,7 +1,5 @@
-export default function page() {
-  return (
-    <div>
-      <h1> This is page component </h1>
-    </div>
-  );
+import DashboardOverview from "@/components/dashboard/dashboard-overview";
+
+export default function CustomerDashboard() {
+  return <DashboardOverview userRole="CUSTOMER" />;
 }

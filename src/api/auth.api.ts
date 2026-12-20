@@ -1,6 +1,7 @@
 import apiClient from "@/lib/apiClient";
-import {
+import type {
   ApiResponse,
+  CurrentUserResponse,
   LoginPayload,
   RegistrationPayload,
   ResendOtpResponse,
@@ -13,10 +14,13 @@ export function userLogin(payload: LoginPayload) {
 }
 
 export function verifyAccount(payload: VerifyAccountPayload) {
-  return apiClient<ApiResponse<VerifyAccountResponse>>("/api/auth/verify-email", {
-    method: "POST",
-    body: payload,
-  });
+  return apiClient<ApiResponse<VerifyAccountResponse>>(
+    "/api/auth/verify-email",
+    {
+      method: "POST",
+      body: payload,
+    },
+  );
 }
 
 export function resendVerificationOtp(payload: { email: string }) {
@@ -38,7 +42,7 @@ export function userLogout() {
 }
 
 export function getMe() {
-  return apiClient("/api/auth/me");
+  return apiClient<CurrentUserResponse>("/api/auth/me");
 }
 
 export function googleOAuth(payload: { idToken: string }) {

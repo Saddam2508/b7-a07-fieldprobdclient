@@ -1,9 +1,9 @@
 "use client";
 
-import { toast } from "@/components/ui/toast";
-import { useGoogleOAuth } from "@/hooks";
 import { GoogleLogin } from "@react-oauth/google";
 import { useRouter } from "next/navigation";
+import { toast } from "@/components/ui/toast";
+import { useGoogleOAuth } from "@/hooks";
 
 export default function GoogleLoginComponent() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export default function GoogleLoginComponent() {
             description: "Welcome back",
             type: "success",
           });
-          router.push("/");
+          router.push("/dashboard");
         },
         onError: (err) => {
           toast.add({

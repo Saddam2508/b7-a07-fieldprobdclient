@@ -21,7 +21,7 @@ import { useRegistration } from "@/hooks";
 import { toast } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
 
-export function RegisterForm() {
+export function RegisterForm({ role = "CUSTOMER" }: { role?: "CUSTOMER" | "TECHNICIAN" }) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -29,11 +29,10 @@ export function RegisterForm() {
   type PatientDefaultValues = z.infer<typeof patientRegistrationSchema>;
 
   const defaultValues: PatientDefaultValues = {
-    name: "Mir",
-    email: "mir@gmail.com",
-    contactNumber: "01912345678",
-    password: "@User123456",
-    confirmPassword: "@User123456",
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   };
 
   const { mutate: registration, isPending: registrationPending } =
@@ -49,9 +48,7 @@ export function RegisterForm() {
         name: value.name,
         email: value.email,
         password: value.password,
-        patient: {
-          contactNumber: value.contactNumber,
-        },
+        role,
       };
 
       registration(registrationData, {
@@ -70,7 +67,7 @@ export function RegisterForm() {
             type: "success",
           });
           const params = new URLSearchParams({ email: registrationData.email });
-          router.push(`/register/verify-account?${params.toString()}`);
+          router.push(`${role === "TECHNICIAN" ? "/apply" : "/register"}/verify-account?${params.toString()}`);
         },
         onError: (err) => {
           toast.add({
@@ -87,7 +84,7 @@ export function RegisterForm() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Create an account</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{role === "TECHNICIAN" ? "Join as a technician" : "Create an account"}</h1>
         <p className="text-sm text-muted-foreground">
           Enter your details below to create your account
         </p>
@@ -140,32 +137,6 @@ export function RegisterForm() {
                       name={field.name}
                       type="email"
                       placeholder="m@example.com"
-                      value={field.state.value}
-                      onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                      aria-invalid={isInvalid}
-                      autoComplete="off"
-                    />
-                  </div>
-                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
-                </Field>
-              );
-            }}
-          </form.Field>
-
-          <form.Field name="contactNumber">
-            {(field) => {
-              const isInvalid =
-                field.state.meta.isTouched && !field.state.meta.isValid;
-              return (
-                <Field data-invalid={isInvalid}>
-                  <FieldLabel htmlFor={field.name}>Phone Number</FieldLabel>
-                  <div className="relative">
-                    <Input
-                      id={field.name}
-                      name={field.name}
-                      type="tel"
-                      placeholder="+880 1712 345678"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}

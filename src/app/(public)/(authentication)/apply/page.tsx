@@ -17,7 +17,7 @@ export default function RegisterPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <RegisterForm />
+            <RegisterForm role="TECHNICIAN" />
           </div>
         </div>
       </div>

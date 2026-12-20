@@ -1,30 +1,13 @@
-const prefix = "/admin";
-
 export const adminRoutes = [
   {
-    title: "Management",
+    title: "Workspace",
     items: [
-      {
-        title: "Overview",
-        url: `${prefix}`,
-      },
-      {
-        title: "Doctor Approval",
-        url: `${prefix}/approve-doctor`,
-      },
-    ],
-  },
-  {
-    title: "App Settings",
-    items: [
-      {
-        title: "Routing",
-        url: "#",
-      },
-      {
-        title: "Data Fetching",
-        url: "#",
-      },
+      { title: "Overview", url: "/dashboard/admin" },
+      { title: "Users", url: "/dashboard/admin/users" },
+      { title: "Technician applications", url: "/dashboard/admin/technician-applications" },
+      { title: "Bookings", url: "/dashboard/admin/bookings" },
+      { title: "Categories", url: "/dashboard/admin/categories" },
+      { title: "Activity", url: "/dashboard/admin/activity" },
     ],
   },
 ];
