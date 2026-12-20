@@ -33,7 +33,8 @@ export function TechnicianApplicationList() {
     try {
       const response = await getTechnicianApplications(page, status);
       setRows(response.data.applications);
-      setTotalPages(Math.max(1, response.data.pagination.totalPages));
+
+      setTotalPages(Math.max(1, response.data.totalPages));
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load applications."); }
     finally { setLoading(false); }
   }, [page, status]);

@@ -67,7 +67,10 @@ export function submitTechnicianApplication(payload: {
 export function getTechnicianApplications(page: number, status = "PENDING") {
   return apiClient<ApiEnvelope<{
     applications: TechnicianApplication[];
-    pagination: { page: number; limit: number; total: number; totalPages: number };
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
   }>>(`/api/v1/admin/technician-applications?page=${page}&limit=20&status=${status}`);
 }
 
