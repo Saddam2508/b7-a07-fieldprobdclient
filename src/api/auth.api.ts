@@ -5,6 +5,10 @@ import type {
   LoginPayload,
   RegistrationPayload,
   ResendOtpResponse,
+  ForgotPasswordPayload,
+  ForgotPasswordResponse,
+  ResetPasswordPayload,
+  ResetPasswordResponse,
   VerifyAccountPayload,
   VerifyAccountResponse,
 } from "@/types";
@@ -30,6 +34,20 @@ export function resendVerificationOtp(payload: { email: string }) {
       method: "POST",
       body: payload,
     },
+  );
+}
+
+export function forgotPassword(payload: ForgotPasswordPayload) {
+  return apiClient<ApiResponse<ForgotPasswordResponse>>(
+    "/api/auth/forgot-password",
+    { method: "POST", body: payload },
+  );
+}
+
+export function resetPassword(payload: ResetPasswordPayload) {
+  return apiClient<ApiResponse<ResetPasswordResponse>>(
+    "/api/auth/reset-password",
+    { method: "POST", body: payload },
   );
 }
 

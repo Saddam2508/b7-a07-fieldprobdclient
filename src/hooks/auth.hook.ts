@@ -3,6 +3,8 @@ import {
   getMe,
   googleOAuth,
   resendVerificationOtp,
+  forgotPassword,
+  resetPassword,
   userLogin,
   userLogout,
   userRegistration,
@@ -14,7 +16,20 @@ export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: userLogin,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["user"] }),
+    onSuccess: async () => {
+      await queryClient.cancelQueries({ queryKey: ["user"], exact: true });
+      queryClient.removeQueries({ queryKey: ["user"], exact: true });
+      try {
+        await queryClient.fetchQuery({
+          queryKey: ["user"],
+          queryFn: ({ signal }) => getMe(signal),
+          staleTime: 0,
+          retry: false,
+        });
+      } catch {
+        queryClient.setQueryData<CurrentUserResponse | null>(["user"], null);
+      }
+    },
   });
 }
 
@@ -27,6 +42,18 @@ export function useVerifyAccount() {
 export function useResendVerificationOtp() {
   return useMutation({
     mutationFn: resendVerificationOtp,
+  });
+}
+
+export function useForgotPassword() {
+  return useMutation({
+    mutationFn: forgotPassword,
+  });
+}
+
+export function useResetPassword() {
+  return useMutation({
+    mutationFn: resetPassword,
   });
 }
 
@@ -55,7 +82,20 @@ export function useGoogleOAuth() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: googleOAuth,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["user"] }),
+    onSuccess: async () => {
+      await queryClient.cancelQueries({ queryKey: ["user"], exact: true });
+      queryClient.removeQueries({ queryKey: ["user"], exact: true });
+      try {
+        await queryClient.fetchQuery({
+          queryKey: ["user"],
+          queryFn: ({ signal }) => getMe(signal),
+          staleTime: 0,
+          retry: false,
+        });
+      } catch {
+        queryClient.setQueryData<CurrentUserResponse | null>(["user"], null);
+      }
+    },
   });
 }
 

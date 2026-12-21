@@ -39,3 +39,27 @@ export interface ResendOtpResponse {
     resendAfter: number;
   };
 }
+
+export interface ForgotPasswordPayload {
+  email: string;
+}
+
+export interface ForgotPasswordResponse {
+  message: string;
+  otp?: {
+    message: string;
+    expiresIn: number;
+    resendAfter: number;
+  };
+}
+
+export interface ResetPasswordPayload {
+  email: string;
+  otp: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface ResetPasswordResponse {
+  message: string;
+}

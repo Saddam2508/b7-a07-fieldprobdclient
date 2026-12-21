@@ -1,5 +1,5 @@
 import Logo from "@/assets/svg/Logo";
-import { RegisterForm } from "@/components/form/register-form";
+import { RegisterCustomerForm } from "@/components/form/register-customer-form";
 import AuthVisualPanel from "@/components/form/auth-visual-panel";
 import Link from "next/link";
 
@@ -17,15 +17,15 @@ export default function RegisterPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-sm">
-            <RegisterForm />
+            <RegisterCustomerForm />
           </div>
         </div>
       </div>
       <AuthVisualPanel
-        heading="Join the FieldProBD Community"
-        description="Create your account and experience a smarter way to manage home services."
+        heading="Your Trusted Home Service Partner"
+        description="Create your customer account and book reliable professionals with confidence."
         imageSrc="/images/auth/register-illustration.svg"
-        imageAlt="A confident technician maintaining a kitchen while connected to a community of service professionals"
+        imageAlt="A customer and technician completing a home maintenance service"
       />
     </div>
   );

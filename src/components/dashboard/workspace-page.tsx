@@ -127,7 +127,9 @@ export default function WorkspacePage({
         const categories = await apiClient<ApiEnvelope>(
           "/api/v1/categories?page=1&limit=100",
         );
-        const categoryItems = categories?.data?.categories;
+        const categoryData = (categories?.data ?? categories) as Record<string, unknown>;
+        const categoryItems =
+          categoryData.serviceCategories ?? categoryData.categories;
         setCategoryRows(
           Array.isArray(categoryItems) ? (categoryItems as Row[]) : [],
         );
@@ -227,8 +229,13 @@ export default function WorkspacePage({
     } else if (kind === "booking") {
       void createSelectedBooking();
     } else if (kind === "review") {
+      const rating = Number(values.rating ?? "5");
       const booking = reviewBookings.find((item) => item.id === values.bookingId);
       const technicianId = booking?.technicianId ?? booking?.technician?.id;
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        setError("Choose a rating from 1 to 5 stars.");
+        return;
+      }
       if (!booking || typeof technicianId !== "string") {
         setError("Choose an eligible completed booking before submitting a review.");
         return;
@@ -236,7 +243,7 @@ export default function WorkspacePage({
       void mutate("/api/v1/reviews", "POST", {
         bookingId: booking.id,
         technicianId,
-        rating: Number(values.rating),
+        rating,
         comment: values.comment,
       });
       setValues({});
@@ -344,7 +351,13 @@ export default function WorkspacePage({
                   setValues({ ...values, categoryId: e.target.value })
                 }
               >
-                <option value="">Choose category</option>
+                <option value="">
+                  {loading
+                    ? "Loading categories..."
+                    : categoryRows.length
+                      ? "Choose category"
+                      : "No categories available"}
+                </option>
                 {categoryRows.map((category) => (
                   <option key={category.id} value={category.id}>
                     {category.name}
@@ -447,6 +460,7 @@ export default function WorkspacePage({
               </select>
               <select
                 className={inputClass}
+                required
                 value={values.rating ?? "5"}
                 onChange={(e) =>
                   setValues({ ...values, rating: e.target.value })
@@ -594,7 +608,15 @@ export default function WorkspacePage({
               ))}
             </>
           )}
-          <button type="submit" className={buttonClass} disabled={!!busy}>
+          <button
+            type="submit"
+            className={buttonClass}
+            disabled={
+              !!busy ||
+              (kind === "service" &&
+                (!categoryRows.length || !values.categoryId))
+            }
+          >
             {kind === "booking"
               ? "Book service"
               : kind === "service"

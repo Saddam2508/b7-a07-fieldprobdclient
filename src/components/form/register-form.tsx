@@ -84,11 +84,27 @@ export function RegisterForm({ role = "CUSTOMER" }: { role?: "CUSTOMER" | "TECHN
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">{role === "TECHNICIAN" ? "Join as a technician" : "Create an account"}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">
+          {role === "TECHNICIAN"
+            ? "Join as a technician"
+            : "Create a customer account"}
+        </h1>
         <p className="text-sm text-muted-foreground">
-          Enter your details below to create your account
+          {role === "TECHNICIAN"
+            ? "Create your account, then submit credentials for technician approval."
+            : "Enter your details to book trusted home-service professionals."}
         </p>
       </div>
+
+      {role === "TECHNICIAN" && (
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-left">
+          <p className="text-sm font-medium">Technician onboarding</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            After registration and email verification, you will complete your
+            credential application on the technician dashboard.
+          </p>
+        </div>
+      )}
 
       <form
         onSubmit={(e) => {

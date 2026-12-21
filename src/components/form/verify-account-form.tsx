@@ -99,18 +99,20 @@ export default function VerifyAccountForm({
           if (mode === "technician") {
             toast.add({
               title: "Verification Successful",
-              description: "Your email has been verified successfully.",
+              description:
+                "Your email is verified. Log in to complete your technician credential application.",
               type: "success",
             });
+            router.push("/login");
+            return;
           } else {
             toast.add({
               title: "Verification Successful",
               description: "Welcome onboard!",
               type: "success",
             });
+            router.push("/");
           }
-
-          router.push("/");
         },
 
         onError: (error) => {

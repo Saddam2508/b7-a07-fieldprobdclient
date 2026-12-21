@@ -156,6 +156,15 @@ export default function LoginForm() {
       <GoogleLoginComponent />
 
       <div className="text-center text-sm text-muted-foreground">
+        <Link
+          href="/forgot-password"
+          className="font-medium underline underline-offset-4 hover:text-primary"
+        >
+          Forgot password?
+        </Link>
+      </div>
+
+      <div className="text-center text-sm text-muted-foreground">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
