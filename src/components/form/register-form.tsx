@@ -25,6 +25,7 @@ export function RegisterForm({ role = "CUSTOMER" }: { role?: "CUSTOMER" | "TECHN
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const googleLoginEnabled = Boolean(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID);
 
   type PatientDefaultValues = z.infer<typeof patientRegistrationSchema>;
 
@@ -263,9 +264,12 @@ export function RegisterForm({ role = "CUSTOMER" }: { role?: "CUSTOMER" | "TECHN
         </FieldGroup>
       </form>
 
-      <FieldSeparator>Or continue with</FieldSeparator>
-
-      <GoogleLoginComponent />
+      {googleLoginEnabled && (
+        <>
+          <FieldSeparator>Or continue with</FieldSeparator>
+          <GoogleLoginComponent />
+        </>
+      )}
 
       <div className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}

@@ -8,6 +8,7 @@ import { useGoogleOAuth } from "@/hooks";
 export default function GoogleLoginComponent() {
   const router = useRouter();
   const { mutate: googleLogin } = useGoogleOAuth();
+  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
   const handleGoogleSuccess = (credentialResponse: { credential?: string }) => {
     const idToken = credentialResponse.credential;
@@ -51,6 +52,10 @@ export default function GoogleLoginComponent() {
       type: "error",
     });
   };
+
+  if (!clientId) {
+    return null;
+  }
 
   return (
     <GoogleLogin
